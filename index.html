@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>To-Do List</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>My tasks</h1>
+      <p id="summary" class="summary"></p>
+      <div class="progress" aria-hidden="true"><div id="progressBar" class="progress-bar"></div></div>
+    </header>
+
+    <section class="card">
+      <!-- CREATE -->
+      <form id="taskForm" class="task-form" autocomplete="off">
+        <input type="text" id="taskInput" placeholder="What needs doing?" aria-label="New task" maxlength="200">
+        <button type="submit" class="btn btn-primary">Add task</button>
+      </form>
+      <p id="formError" class="form-error" role="alert"></p>
+
+      <!-- READ: tasks are rendered here by script.js -->
+      <ul id="taskList" class="task-list"></ul>
+
+      <footer class="toolbar">
+        <div class="filters" id="filters" role="group" aria-label="Filter tasks">
+          <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-filter="active" aria-pressed="false">Active</button>
+          <button type="button" class="chip" data-filter="completed" aria-pressed="false">Completed</button>
+        </div>
+        <button type="button" id="clearCompleted" class="btn btn-quiet">Clear completed</button>
+      </footer>
+    </section>
+
+    <p class="hint">Double-click a task to edit it. Press Enter to save or Escape to cancel.</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
